@@ -62,10 +62,17 @@ assert.doesNotMatch(page, /localStorage\.(?:setItem|getItem)/, 'do not persist i
 
 const dashboard = fs.readFileSync('admin.html', 'utf8');
 const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+const v27Dashboard = fs.readFileSync('public/admin-v27.html', 'utf8');
 assert.match(page, /\$\('allowlistConfirm'\)\.checked = false/);
 assert.match(page, /\$\('joinConfirm'\)\.checked = false/);
 assert.match(page, /window\.setInterval/);
 assert.match(dashboard, /href="\/whatsapp-setup"/);
+assert.match(page, /id="groupId"/);
+assert.match(dashboard, /id="configuredGroupId"/);
+assert.match(dashboard, /data\?\.group\?\.groupId/);
+assert.match(v27Dashboard, /id="configuredGroupIdV27"/);
+assert.match(v27Dashboard, /function renderConfiguredGroupId\(\)/);
+assert.match(v27Dashboard, /renderConfiguredGroupId\(\)/);
 assert.match(packageJson.scripts.start, /--env-file-if-exists=\.env/);
 
 console.log('dedicated WhatsApp setup UI and isolation guards passed');
