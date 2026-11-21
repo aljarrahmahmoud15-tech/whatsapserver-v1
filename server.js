@@ -7107,6 +7107,8 @@ let lastInitializationStartedAt = null;
 let lastInitializationFinishedAt = null;
 let initializing = false;
 let initializationRunId = 0;
+const QR_BOOTSTRAP_GRACE_MS = Math.max(15000, Number(process.env.WHATSAPP_QR_BOOTSTRAP_GRACE_MS || 45000));
+let lastQrBootstrapRecoveryAt = 0;
 let groupCreateInFlight = false;
 let groupCreateState = { status: "idle", operationId: null, startedAt: null, finishedAt: null, error: null, groupId: null, participants: [] };
 let groupInviteInFlight = false;
@@ -11366,6 +11368,18 @@ function issueTemporaryQrGrant(req) {
   temporaryQrGrant = { token, expiresAt: Date.now() + durationSeconds * 1000 };
   return { token, durationSeconds, expiresAt: new Date(temporaryQrGrant.expiresAt).toISOString() };
 }
+function ensureQrBootstrap() {
+  if (!WHATSAPP_ENABLED || isReady || qrCodeData || whatsappRestartInFlight) return;
+  const startedAt = Date.parse(String(lastInitializationStartedAt || ""));
+  const stalled = initializing && Number.isFinite(startedAt) && Date.now() - startedAt >= QR_BOOTSTRAP_GRACE_MS;
+  const idle = !initializing && ["starting", "initialize_error", "initialize_timeout", "restarting", "disconnected"].includes(String(whatsappState || ""));
+  if (!stalled && !idle) return;
+  if (Date.now() - lastQrBootstrapRecoveryAt < QR_BOOTSTRAP_GRACE_MS) return;
+  lastQrBootstrapRecoveryAt = Date.now();
+  const reason = stalled ? "QR request recovered a stalled initialization" : "QR request started WhatsApp pairing";
+  console.warn(`[WhatsApp] ${reason}; restarting pairing bootstrap`);
+  void restartWhatsApp(reason).catch((error) => console.error("[WhatsApp] QR bootstrap recovery:", error.message));
+}
 app.post("/api/admin/captain-invites", requireAdmin, (req, res) => {
   const token = crypto.randomBytes(24).toString("base64url");
   const stamp = now();
@@ -13765,6 +13779,7 @@ app.post("/api/admin/whatsapp/restart", requireAdmin, async (req, res) => {
 });
 app.post("/api/admin/qr-temporary-link", requireAdmin, (req, res) => {
   if (!consumeRateLimit(adminActionRate, clientAddress(req), 30)) return res.status(429).json({ error: "Too many administrative actions; try again later" });
+  ensureQrBootstrap();
   const grant = issueTemporaryQrGrant(req);
   const origin = captainInviteBaseUrl(req);
   res.setHeader("Cache-Control", "no-store");
@@ -13772,6 +13787,7 @@ app.post("/api/admin/qr-temporary-link", requireAdmin, (req, res) => {
 });
 app.post("/api/admin/qr-main-link", requireAdmin, (req, res) => {
   if (!consumeRateLimit(adminActionRate, clientAddress(req), 30)) return res.status(429).json({ error: "Too many administrative actions; try again later" });
+  ensureQrBootstrap();
   const grant = issueTemporaryQrGrant(req);
   const origin = captainInviteBaseUrl(req);
   res.setHeader("Cache-Control", "no-store");

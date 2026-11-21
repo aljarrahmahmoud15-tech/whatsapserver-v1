@@ -1,5 +1,5 @@
 {
-  "name": "whatsapserver-v0",
+  "name": "whatsapserver-v1",
   "version": "0.1.0",
   "description": "Al-Jarah Logistics WhatsApp operations and wallet system",
   "main": "server.js",
