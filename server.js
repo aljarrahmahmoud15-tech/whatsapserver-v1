@@ -15425,23 +15425,28 @@ function whatsappSetupPhoneMatches() {
   const expected = expectedWhatsAppSetupPhone();
   return Boolean(expected && connectedWhatsAppSetupPhone() === expected);
 }
-async function getVerifiedWhatsAppSetupInvite(inviteLink, expectedName) {
+async function getWhatsAppSetupInvite(inviteLink) {
   const inviteCode = strictWhatsAppInviteCode(inviteLink);
   if (!inviteCode) throw Object.assign(new Error("أدخل رابط دعوة WhatsApp صالحًا من chat.whatsapp.com."), { status: 400 });
-  const configuredName = expectedWhatsAppSetupName();
-  if (!configuredName || normalizedGroupSetupName(expectedName) !== normalizedGroupSetupName(configuredName)) {
-    throw Object.assign(new Error("اسم القروب لا يطابق الاسم المحدد لهذه النسخة."), { status: 400 });
-  }
   const info = await withTimeout(client.getInviteInfo(inviteCode), 20000, null);
   if (!info) throw Object.assign(new Error("تعذر قراءة بيانات رابط الدعوة من WhatsApp."), { status: 504 });
   const groupId = String(info.id?._serialized || info.id || "").trim();
   const subject = String(info.subject || "").trim();
   const size = Number.isFinite(Number(info.size)) && Number(info.size) > 0 ? Number(info.size) : null;
   if (!/^\d+@g\.us$/i.test(groupId)) throw Object.assign(new Error("رابط الدعوة لا يشير إلى قروب WhatsApp صالح."), { status: 409 });
-  if (normalizedGroupSetupName(subject) !== normalizedGroupSetupName(configuredName)) {
+  if (!subject) throw Object.assign(new Error("لم يُرجع WhatsApp اسمًا صالحًا للقروب."), { status: 409 });
+  return { inviteCode, groupId, subject, size };
+}
+async function getVerifiedWhatsAppSetupInvite(inviteLink, expectedName) {
+  const configuredName = expectedWhatsAppSetupName();
+  if (!configuredName || normalizedGroupSetupName(expectedName) !== normalizedGroupSetupName(configuredName)) {
+    throw Object.assign(new Error("اسم القروب لا يطابق الاسم المحدد لهذه النسخة."), { status: 400 });
+  }
+  const invite = await getWhatsAppSetupInvite(inviteLink);
+  if (normalizedGroupSetupName(invite.subject) !== normalizedGroupSetupName(configuredName)) {
     throw Object.assign(new Error("اسم القروب في الدعوة لا يطابق «" + configuredName + "»."), { status: 409 });
   }
-  return { inviteCode, groupId, subject, size };
+  return invite;
 }
 function writeLocalWhatsAppSetup(value) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -15477,7 +15482,7 @@ app.post("/api/admin/whatsapp/setup-group/inspect", requireOwnerAdmin, adminMuta
   if (!client || !(isReady || (WHATSAPP_SETUP_ONLY && ["authenticated", "setup_only"].includes(String(whatsappState || "")))) ) return res.status(503).json({ error: "اربط رقم البوت عبر QR أولًا." });
   if (!whatsappSetupPhoneMatches()) return res.status(409).json({ error: "رقم WhatsApp المتصل لا يطابق رقم البوت المحدد لهذه النسخة." });
   try {
-    const invite = await getVerifiedWhatsAppSetupInvite(req.body?.inviteLink, req.body?.groupName);
+    const invite = await getWhatsAppSetupInvite(req.body?.inviteLink);
     const configuredId = String(WHATSAPP_GROUP_ID || "").trim();
     if (configuredId && configuredId !== invite.groupId) return res.status(403).json({ error: "رابط الدعوة لا يطابق القروب الوحيد المسموح لهذه النسخة." });
     if (WHATSAPP_GROUPS_CONFIG.length && !WHATSAPP_GROUPS_BY_ID.has(invite.groupId)) return res.status(403).json({ error: "القروب غير موجود في قائمة المجموعات المسموحة من إعدادات البيئة." });
@@ -15495,7 +15500,10 @@ app.post("/api/admin/whatsapp/setup-group/save", requireOwnerAdmin, adminMutatio
   if (req.body?.confirmation !== "SAVE_WHATSAPP_GROUP_ALLOWLIST") return res.status(400).json({ error: "تأكيد اعتماد القروب مطلوب." });
   whatsappSetupSaveInFlight = true;
   try {
-    const invite = await getVerifiedWhatsAppSetupInvite(req.body?.inviteLink, req.body?.groupName);
+    const invite = await getWhatsAppSetupInvite(req.body?.inviteLink);
+    if (normalizedGroupSetupName(req.body?.groupName) !== normalizedGroupSetupName(invite.subject)) {
+      return res.status(409).json({ error: "اسم القروب لا يطابق الاسم الظاهر في المعاينة؛ أعد فحص الدعوة قبل الاعتماد." });
+    }
     const expectedId = String(req.body?.expectedGroupId || "").trim();
     const expectedSize = req.body?.expectedSize === null || req.body?.expectedSize === undefined ? null : Number(req.body.expectedSize);
     if (invite.groupId !== expectedId || invite.size !== (Number.isFinite(expectedSize) ? expectedSize : null)) {
