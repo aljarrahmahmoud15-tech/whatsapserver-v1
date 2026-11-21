@@ -13,6 +13,13 @@ assert.match(server, /app\.post\("\/api\/admin\/whatsapp\/setup-group\/join", re
 const saveStart = server.indexOf('app.post("/api/admin/whatsapp/setup-group/save"');
 const joinStart = server.indexOf('app.post("/api/admin/whatsapp/setup-group/join"');
 const legacyJoinStart = server.indexOf('app.post("/api/admin/group/join-invite"');
+const setupStateStart = server.indexOf('app.get("/api/admin/whatsapp/setup-state"');
+const inspectStart = server.indexOf('app.post("/api/admin/whatsapp/setup-group/inspect"');
+const setupStateRoute = server.slice(setupStateStart, inspectStart);
+assert.match(setupStateRoute, /const setupOnlyConnected = whatsappSetupOnlyConnected\(\)/);
+assert.match(setupStateRoute, /connectedPhone: isReady \? displayPhone\(connectedBotPhone\(\)\) : setupConnectedPhone \? displayPhone\(setupConnectedPhone\) : null/);
+assert.match(setupStateRoute, /identityMatches: isReady \? whatsappSetupPhoneMatches\(\) : setupConnectedPhone \? whatsappSetupPhoneMatches\(\) : null/);
+assert.match(setupStateRoute, /whatsappReady: Boolean\(isReady \|\| setupOnlyConnected\)/);
 assert(saveStart >= 0 && joinStart > saveStart && legacyJoinStart > joinStart);
 const saveRoute = server.slice(saveStart, joinStart);
 const joinRoute = server.slice(joinStart, legacyJoinStart);

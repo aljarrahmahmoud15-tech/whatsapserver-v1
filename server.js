@@ -7939,7 +7939,7 @@ function scheduleReconnect() {
 function startWhatsAppWatchdog() {
   if (whatsappWatchdogTimer || WHATSAPP_WATCHDOG_INTERVAL_MS <= 0) return;
   whatsappWatchdogTimer = setInterval(() => {
-    if (isReady || initializing || reconnectTimer || whatsappRestartInFlight || runtimeMemoryWatchdogRunning) return;
+    if (isReady || whatsappSetupOnlyConnected() || initializing || reconnectTimer || whatsappRestartInFlight || runtimeMemoryWatchdogRunning) return;
     if (qrCodeData || whatsappState === "qr" || whatsappState === "wrong_account") {
       console.warn(`[WhatsApp] watchdog waiting for operator action: state=${whatsappState}`);
       return;
@@ -8777,6 +8777,9 @@ function whatsappSessionConnected() {
   return Boolean(isReady || baileysReady || (
     client && ["authenticated", "setup_only"].includes(String(whatsappState || ""))
   ));
+}
+function whatsappSetupOnlyConnected() {
+  return Boolean(WHATSAPP_SETUP_ONLY && client?.info?.wid?.user && whatsappState === "setup_only");
 }
 
 function resolveGroupChatId(message) {
@@ -15453,12 +15456,14 @@ function writeLocalWhatsAppSetup(value) {
 }
 app.get("/api/admin/whatsapp/setup-state", requireOwnerAdmin, (req, res) => {
   const setup = readLocalWhatsAppSetup();
+  const setupOnlyConnected = whatsappSetupOnlyConnected();
+  const setupConnectedPhone = setupOnlyConnected ? connectedWhatsAppSetupPhone() : "";
   res.setHeader("Cache-Control", "no-store");
   res.json({
     botPhone: displayPhone(BOT_PHONE_INTL || BOT_PHONE) || null,
-    connectedPhone: isReady ? displayPhone(connectedBotPhone()) : null,
-    identityMatches: isReady ? whatsappSetupPhoneMatches() : null,
-    whatsappReady: Boolean(isReady || (WHATSAPP_SETUP_ONLY && ["authenticated", "setup_only"].includes(String(whatsappState || "")))),
+    connectedPhone: isReady ? displayPhone(connectedBotPhone()) : setupConnectedPhone ? displayPhone(setupConnectedPhone) : null,
+    identityMatches: isReady ? whatsappSetupPhoneMatches() : setupConnectedPhone ? whatsappSetupPhoneMatches() : null,
+    whatsappReady: Boolean(isReady || setupOnlyConnected),
     whatsappState,
     groupName: WHATSAPP_GROUP_NAME,
     groupId: WHATSAPP_GROUP_ID || null,

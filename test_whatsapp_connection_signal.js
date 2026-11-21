@@ -35,6 +35,38 @@ state.isReady = true;
 assert.equal(connected(), true, 'operational readiness implies a connected session');
 state.isReady = false;
 state.baileysReady = true;
+const setupHelperStart = source.indexOf('function whatsappSetupOnlyConnected()');
+assert.notEqual(setupHelperStart, -1, 'setup-only health has an explicit connection signal');
+const setupBodyStart = source.indexOf('{', setupHelperStart);
+let setupDepth = 0;
+let setupEnd = -1;
+for (let i = setupBodyStart; i < source.length; i += 1) {
+  if (source[i] === '{') setupDepth += 1;
+  if (source[i] === '}') {
+    setupDepth -= 1;
+    if (setupDepth === 0) {
+      setupEnd = i + 1;
+      break;
+    }
+  }
+}
+assert.notEqual(setupEnd, -1, 'setup-only connection helper is complete');
+const setupState = {
+  WHATSAPP_SETUP_ONLY: true,
+  client: { info: { wid: { user: '962777890596' } } },
+  whatsappState: 'setup_only',
+};
+const setupConnected = vm.runInNewContext(`${source.slice(setupHelperStart, setupEnd)}; whatsappSetupOnlyConnected`, setupState);
+assert.equal(setupConnected(), true, 'a ready QR setup-only session is healthy');
+setupState.whatsappState = 'authenticated';
+assert.equal(setupConnected(), false, 'authentication before ready does not mask a stalled setup');
+setupState.whatsappState = 'setup_only';
+setupState.client = null;
+assert.equal(setupConnected(), false, 'a missing client is not a healthy setup session');
+setupState.client = { info: { wid: { user: '962777890596' } } };
+setupState.WHATSAPP_SETUP_ONLY = false;
+assert.equal(setupConnected(), false, 'setup-only health is disabled outside setup mode');
+assert.match(source, /if \(isReady \|\| whatsappSetupOnlyConnected\(\) \|\| initializing/, 'watchdog must not restart a healthy setup-only session');
 assert.equal(connected(), true, 'ready receiver also implies a connected session');
 
 assert.match(source, /botConnected: whatsappSessionConnected\(\)/, 'public status no longer treats a configured phone as proof of connection');
