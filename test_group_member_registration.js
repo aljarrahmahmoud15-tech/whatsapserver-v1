@@ -20,7 +20,7 @@ assert(source.includes("function reconcileCaptainLinksWithoutSettlement"), "ير
 assert(source.includes("financialSettlementsApplied: 0"), "لا ينفذ تسويات مالية أثناء إصلاح الهوية");
 assert(source.includes("activeRegistered: activeCaptains"), "يعرض عدد الكباتن النشطين للتحقق المباشر");
 assert(source.includes("nonCaptainHumanAccounts: nonCaptainHumans"), "يعرض أي حساب بشري خارج دور الكابتن");
-assert(source.includes("acceptedUnlinked: Number(orderLinkStats.accepted_unlinked || 0)"), "يفصل الطلبات المقبولة غير المرتبطة عن الطلبات المفتوحة الطبيعية");
+assert(source.includes("acceptedUnlinked: Number(orderLinkStats.acceptedUnlinked || 0)"), "يفصل الطلبات المقبولة غير المرتبطة عن الطلبات المفتوحة الطبيعية");
 assert(!source.includes("pre-captain-normalization-"), "لا ينشئ التطبيع نسخًا احتياطية إضافية");
 assert(!source.includes("skipped_existing_role"), "لا يرفض المستخدم القديم بسبب مسماه السابق");
 console.log("group member registration guardrails verified");

@@ -49,7 +49,8 @@ assert.equal(ready.tone, 'good');
 
 assert.match(script, /setService\('waService',wa\.tone,'WhatsApp',wa\.ready\?/);
 assert.match(script, /v27RuntimeCard','v27RuntimeState',wa\.ready\?'good':wa\.connected\?'warning':'bad',wa\.label,wa\.detail/);
-assert.match(script, /function readOnlyBotNumber\(\)\{const wa=whatsappConnectionStatus/);
+assert.match(script, /function readOnlyBotNumber\(\)\{const bot=state\.bot\?\.bot\|\|state\.bot\|\|\{\}/);
+assert.match(script, /phoneDisplay\|\|bot\.phone\|\|state\.status\?\.phone/);
 assert.match(script, /الحالة الحالية<\/span><b>\$\{whatsappConnectionStatus/);
 assert.doesNotMatch(script, /\(status\.whatsappState\|\|status\.ready\)\s*\?\s*'جاهز'/);
 

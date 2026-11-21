@@ -76,7 +76,7 @@ assert.match(v27Dashboard, /function renderConfiguredGroupId\(\)/);
 assert.match(v27Dashboard, /renderConfiguredGroupId\(\)/);
 assert.match(mainDashboard, /id="configured-group-id-card" hidden/);
 assert.match(mainDashboard, /async function refreshConfiguredGroupId\(\)/);
-assert.match(mainDashboard, /api\('\/api\/admin\/bot\/status'\)/);
+assert.match(mainDashboard, /api\('\/api\/admin\/bot\/status\?fresh=1'\)/);
 assert.match(mainDashboard, /await refreshConfiguredGroupId\(\)/);
 assert.match(mainDashboard, /data\.groupConfigured\?\(ready\?/);
 assert.match(mainDashboard, /setText\('configured-group-id','—'\)/);

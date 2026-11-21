@@ -12118,10 +12118,26 @@ app.post("/api/auth/logout", (req, res) => {
   res.json({ success: true });
 });
 app.get("/api/staff/me", requireStaff, (req, res) => res.json({ user: { role: req.staffSession.role, username: req.staffSession.username, name: req.staffSession.name || req.staffSession.username, permissions: req.staffSession.role === "company" ? [...STAFF_PERMISSION_KEYS] : (req.staffSession.permissions || []), permissionLabels: STAFF_PERMISSION_LABELS }, portalUrl: staffPortalUrl(req) }));
+function dashboardOrderMetrics() {
+  const jordanToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Amman", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const row = db.prepare(`SELECT
+    SUM(CASE WHEN o.status IN ('accepted','completed') AND o.settlement_state='settled' AND EXISTS (SELECT 1 FROM order_settlements s WHERE s.order_id=o.id AND s.status='applied') THEN 1 ELSE 0 END) AS total,
+    SUM(CASE WHEN o.status='accepted' AND o.settlement_state='settled' AND EXISTS (SELECT 1 FROM order_settlements s WHERE s.order_id=o.id AND s.status='applied') THEN 1 ELSE 0 END) AS accepted,
+    SUM(CASE WHEN o.status='completed' AND o.settlement_state='settled' AND EXISTS (SELECT 1 FROM order_settlements s WHERE s.order_id=o.id AND s.status='applied') THEN 1 ELSE 0 END) AS completed,
+    SUM(CASE WHEN o.status='open' AND COALESCE(o.archive_state,'active')='active' AND o.captain_user_id IS NULL THEN 1 ELSE 0 END) AS open_unassigned,
+    SUM(CASE WHEN o.status='open' AND COALESCE(o.archive_state,'active')='active' AND o.pending_captain_user_id IS NOT NULL THEN 1 ELSE 0 END) AS pending_confirmation,
+    SUM(CASE WHEN o.status IN ('accepted','completed') AND o.settlement_state='settled' AND EXISTS (SELECT 1 FROM order_settlements s WHERE s.order_id=o.id AND s.status='applied') AND date(COALESCE(o.accepted_at,o.created_at), '+3 hours')=? THEN 1 ELSE 0 END) AS today_accepted,
+    SUM(CASE WHEN o.status IN ('accepted','completed') AND (o.captain_user_id IS NULL OR o.settlement_state='unlinked') THEN 1 ELSE 0 END) AS accepted_unlinked
+    FROM orders o`).get(jordanToday) || {};
+  return { total:Number(row.total||0), accepted:Number(row.accepted||0), completed:Number(row.completed||0), openUnassigned:Number(row.open_unassigned||0), pendingConfirmation:0, todayAccepted:Number(row.today_accepted||0), acceptedUnlinked:Number(row.accepted_unlinked||0) };
+}
 app.get("/api/staff/overview", requireStaff, (req, res) => {
-  const totals = db.prepare("SELECT COUNT(*) AS total, 0 AS open, SUM(CASE WHEN o.status='accepted' THEN 1 ELSE 0 END) AS accepted, SUM(CASE WHEN o.status='completed' THEN 1 ELSE 0 END) AS completed FROM orders o JOIN order_settlements s ON s.order_id=o.id AND s.status='applied' WHERE o.status IN ('accepted','completed') AND o.settlement_state='settled'").get();
+  const orderMetrics = dashboardOrderMetrics();
   const permissions = req.staffSession.role === "company" ? [...STAFF_PERMISSION_KEYS] : (req.staffSession.permissions || []);
-  res.json({ whatsapp: { ready: Boolean(isReady), state: whatsappState }, orders: permissions.includes("orders") ? totals : { total: 0, open: 0, accepted: 0, completed: 0 }, companyWallet: permissions.includes("company_wallet") ? companyWalletSummary() : null, role: req.staffSession.role, permissions, permissionLabels: STAFF_PERMISSION_LABELS });
+  const orders = permissions.includes("orders")
+    ? { total: orderMetrics.total, open: orderMetrics.openUnassigned, openUnassigned: orderMetrics.openUnassigned, accepted: orderMetrics.accepted, completed: orderMetrics.completed, todayAccepted: orderMetrics.todayAccepted, pendingConfirmation: orderMetrics.pendingConfirmation }
+    : { total: 0, open: 0, openUnassigned: 0, accepted: 0, completed: 0, todayAccepted: 0, pendingConfirmation: 0 };
+  res.json({ whatsapp: { ready: Boolean(isReady), sessionConnected: whatsappSessionConnected(), state: whatsappState }, orders, companyWallet: permissions.includes("company_wallet") ? companyWalletSummary() : null, role: req.staffSession.role, permissions, permissionLabels: STAFF_PERMISSION_LABELS });
 });
 app.get("/api/staff/orders", requireStaffPermission("orders"), (req, res) => {
   const rows = db.prepare(`SELECT o.id,o.order_no,o.status,o.order_kind,o.origin,o.destination,o.trip_time,o.price_cents,o.company_cents,o.producer_cents,o.captain_cents,o.settlement_state,o.accepted_message_id,o.accepted_at,o.confirmed_by_phone,o.created_at,
@@ -12256,11 +12272,7 @@ function buildPublicStatusPayload() {
   try { walletPolicyLastRun = JSON.parse(getSetting("wallet_policy_last_run", "null")); } catch (_) { walletPolicyLastRun = null; }
   const activeCaptains = userRoles.filter((user) => user.role === "captain" && user.is_bot !== 1 && user.active === 1 && user.account_status === "active").length;
   const nonCaptainHumans = userRoles.filter((user) => user.is_bot !== 1 && user.role !== "company" && user.role !== "captain" && !isProtectedOwnerIdentity(user.phone)).length;
-  const orderLinkStats = db.prepare(`SELECT
-    SUM(CASE WHEN status='open' AND COALESCE(archive_state,'active')='active' AND captain_user_id IS NULL THEN 1 ELSE 0 END) AS open_unassigned,
-    SUM(CASE WHEN status='open' AND COALESCE(archive_state,'active')='active' AND pending_captain_user_id IS NOT NULL THEN 1 ELSE 0 END) AS pending_confirmation,
-    SUM(CASE WHEN status IN ('accepted','completed') AND (captain_user_id IS NULL OR settlement_state='unlinked') THEN 1 ELSE 0 END) AS accepted_unlinked
-    FROM orders`).get();
+  const orderLinkStats = dashboardOrderMetrics();
   return {
     ready: Boolean(isReady),
     phone: "",
@@ -12278,7 +12290,7 @@ function buildPublicStatusPayload() {
       unverifiedLidOutbound: false,
     },
     groupReceiverReady,
-    groupReceiverMode: baileysReady ? "webjs+baileys" : (isReady ? "webjs" : "offline"),
+    groupReceiverMode: baileysReady ? "webjs+baileys" : (isReady ? "webjs" : (whatsappSessionConnected() ? "webjs-setup-only" : "offline")),
     groupHydration: { ...lastGroupHydrationDiagnostic },
     lastGroupEventSeen: Boolean(lastGroupEventGroupId),
     lastGroupEventAt: lastGroupMessageTelemetry?.at || null,
@@ -12307,9 +12319,9 @@ function buildPublicStatusPayload() {
       normalizedAt: getSetting("captain_normalization_at", null),
     },
     orders: {
-      openUnassigned: Number(orderLinkStats.open_unassigned || 0),
-      pendingConfirmation: Number(orderLinkStats.pending_confirmation || 0),
-      acceptedUnlinked: Number(orderLinkStats.accepted_unlinked || 0),
+      openUnassigned: Number(orderLinkStats.openUnassigned || 0),
+      pendingConfirmation: Number(orderLinkStats.pendingConfirmation || 0),
+      acceptedUnlinked: Number(orderLinkStats.acceptedUnlinked || 0),
     },
     unresolvedOrderRecovery: lastUnresolvedOrderRecovery,
     historicalRecovery: lastHistoricalRecovery,
@@ -12354,19 +12366,19 @@ function startPublicStatusCacheRefresh() {
 app.get("/status", requireAdmin, (req, res) => {
   const startedAt = process.hrtime.bigint();
   const currentTime = Date.now();
-  const hasFreshSnapshot = Boolean(publicStatusCache.payload && publicStatusCache.expiresAt > currentTime);
-  let payload = publicStatusCache.payload;
-  let cacheState = hasFreshSnapshot ? "HIT" : (payload ? "STALE" : "WARMUP");
-
-  // Never put SQLite or filesystem work on the normal request path after warmup.
+  const forceFresh = String(req.query?.fresh || "") === "1";
+  const hasFreshSnapshot = !forceFresh && Boolean(publicStatusCache.payload && publicStatusCache.expiresAt > currentTime);
+  let payload = hasFreshSnapshot ? publicStatusCache.payload : null;
+  let cacheState = forceFresh ? "FORCED-FRESH" : (hasFreshSnapshot ? "HIT" : (publicStatusCache.payload ? "STALE" : "WARMUP"));
   if (!payload) {
     payload = buildPublicStatusPayload();
     publicStatusCache = { payload, expiresAt: Date.now() + PUBLIC_STATUS_CACHE_TTL_MS };
-    cacheState = "WARMUP";
+    void writeRedisJson(redisCacheKey('public-status'), payload, PUBLIC_STATUS_CACHE_TTL_MS);
+    if (!forceFresh) cacheState = "WARMUP";
   }
-  if (!hasFreshSnapshot) void refreshPublicStatusCache();
+  if (!forceFresh && !hasFreshSnapshot) void refreshPublicStatusCache();
 
-  res.setHeader("Cache-Control", "private, max-age=2, stale-while-revalidate=5");
+  res.setHeader("Cache-Control", forceFresh ? "private, no-store, max-age=0" : "private, max-age=2, stale-while-revalidate=5");
   res.setHeader("X-Status-Cache", cacheState);
   res.setHeader("Server-Timing", `app;dur=${publicStatusTimingMs(startedAt)}`);
   return res.json(payload);
@@ -13045,14 +13057,7 @@ function buildV27BootstrapPayload() {
     SUM(CASE WHEN role='captain' AND is_bot=0 AND active=1 AND account_status='active' AND COALESCE(archived_at,'')='' THEN 1 ELSE 0 END) AS active_registered,
     SUM(CASE WHEN role='captain' AND is_bot=0 AND wallet_cents < 0 AND COALESCE(archived_at,'')='' THEN 1 ELSE 0 END) AS negative_wallets
     FROM users`).get();
-  const orderLinkStats = db.prepare(`SELECT
-    SUM(CASE WHEN status='open' AND COALESCE(archive_state,'active')='active' AND captain_user_id IS NULL THEN 1 ELSE 0 END) AS open_unassigned,
-    SUM(CASE WHEN status='open' AND COALESCE(archive_state,'active')='active' AND pending_captain_user_id IS NOT NULL THEN 1 ELSE 0 END) AS pending_confirmation,
-    SUM(CASE WHEN status IN ('accepted','completed') AND (captain_user_id IS NULL OR settlement_state='unlinked') THEN 1 ELSE 0 END) AS accepted_unlinked
-    FROM orders`).get();
-  const todayKey = new Date().toISOString().slice(0, 10);
-  const todayOrders = db.prepare(`SELECT COUNT(*) AS count FROM orders
-    WHERE status IN ('accepted','completed') AND substr(COALESCE(accepted_at,created_at),1,10)=?`).get(todayKey);
+  const orderLinkStats = dashboardOrderMetrics();
   const company = companyUser();
   const pendingWithdrawalRequests = captainWithdrawalRequestRows("pending", 50);
   const cachedGroup = adminGroupSummaryCache.groupId === groupId && adminGroupSummaryCache.payload && adminGroupSummaryCache.expiresAt > Date.now()
@@ -13061,10 +13066,13 @@ function buildV27BootstrapPayload() {
   const activeRegistered = Number(captainCounts?.active_registered || 0);
   const negativeWalletCount = Number(captainCounts?.negative_wallets || 0);
   const orders = {
-    todayAccepted: Number(todayOrders?.count || 0),
-    openUnassigned: Number(orderLinkStats?.open_unassigned || 0),
-    pendingConfirmation: Number(orderLinkStats?.pending_confirmation || 0),
-    acceptedUnlinked: Number(orderLinkStats?.accepted_unlinked || 0),
+    todayAccepted: orderLinkStats.todayAccepted,
+    total: orderLinkStats.total,
+    accepted: orderLinkStats.accepted,
+    completed: orderLinkStats.completed,
+    openUnassigned: orderLinkStats.openUnassigned,
+    pendingConfirmation: orderLinkStats.pendingConfirmation,
+    acceptedUnlinked: orderLinkStats.acceptedUnlinked,
   };
   const status = {
     ready: Boolean(isReady),
@@ -13074,7 +13082,7 @@ function buildV27BootstrapPayload() {
     groupConfigured: Boolean(groupId && isConfiguredGroup(groupId)),
     groupId,
     groupReceiverReady,
-    groupReceiverMode: baileysReady ? 'webjs+baileys' : (isReady ? 'webjs' : 'offline'),
+    groupReceiverMode: baileysReady ? 'webjs+baileys' : (isReady ? 'webjs' : (whatsappSessionConnected() ? 'webjs-setup-only' : 'offline')),
     groupHydration: { ...lastGroupHydrationDiagnostic },
     groupMemberCount: cachedGroup?.participantCount ?? null,
     whatsappState,
@@ -13191,7 +13199,7 @@ app.get("/api/admin/bot/status", requireAdmin, adminReadLimiter, v27AdminReadCac
   res.setHeader("Cache-Control", "private, max-age=1, stale-while-revalidate=2");
   res.json({
     success: true,
-    status: health.whatsapp?.ready ? "connected" : "offline",
+    status: whatsappSessionConnected() ? "connected" : "offline",
     sessionConnected: whatsappSessionConnected(),
     group: {
       groupId: configuredRuntimeGroupId() || null,
@@ -17622,8 +17630,12 @@ app.patch("/api/admin/support-tickets/:id", requireAdmin, (req, res) => {
   res.json({ success: true, status });
 });
 app.get("/api/admin/overview", requireAdmin, adminReadLimiter, v27AdminReadCache("overview", 2000), (req, res) => {
-  const orders = db.prepare("SELECT COUNT(*) AS count FROM orders o JOIN order_settlements s ON s.order_id=o.id AND s.status='applied' WHERE o.status IN ('accepted','completed') AND o.settlement_state='settled'").get().count;
-  const accepted = db.prepare("SELECT COUNT(*) AS count FROM orders o JOIN order_settlements s ON s.order_id=o.id AND s.status='applied' WHERE o.status='accepted' AND o.settlement_state='settled'").get().count;
+  const orderMetrics = dashboardOrderMetrics();
+  const orders = orderMetrics.total;
+  const accepted = orderMetrics.accepted;
+  const completed = orderMetrics.completed;
+  const openOrders = orderMetrics.openUnassigned;
+  const todayAccepted = orderMetrics.todayAccepted;
   // الأسعار و«تم» محفوظة داخليًا في order_candidates ولا تظهر كطلبات منتظرة في لوحة الإدارة.
   const pendingConfirmation = 0;
   const company = companyUser();
@@ -17635,7 +17647,7 @@ app.get("/api/admin/overview", requireAdmin, adminReadLimiter, v27AdminReadCache
   const customerLeads = db.prepare("SELECT COUNT(*) AS count FROM customer_leads WHERE state NOT IN ('cancelled')").get().count;
   const companyEarnings = db.prepare("SELECT COALESCE(SUM(CASE WHEN type='commission_company' THEN amount_cents ELSE 0 END),0) AS cents, COUNT(CASE WHEN type='commission_company' THEN 1 END) AS entries FROM wallet_ledger WHERE user_id=?").get(company.id);
   const companyWallet = companyWalletSummary();
-  res.json({ orders, accepted, pendingConfirmation, customerLeads, companyBalance: money(company.wallet_cents), companyWallet, companyEarnings: { total: money(companyEarnings.cents), entries: companyEarnings.entries }, wallets, ledgerMoves, cards: { issued: issuedCards, redeemed: redeemedCards, void: voidCards }, groupId: getSetting("group_id", null), rules: { normalOrders: { captainCashFromCustomer: "100%", producerWalletCredit: "12%", confirmingCaptainWalletDebit: "15%", companyWalletCredit: "3%" }, order: { captainCashFromCustomer: "100%", producerWalletCredit: "12%", confirmingCaptainWalletDebit: "15%", companyWalletCredit: "3%" }, debtPolicyEnabled: CAPTAIN_DEBT_POLICY_ENABLED, manualWalletDebitsEnabled: CAPTAIN_MANUAL_WALLET_CHANGES_ENABLED, debtLimit: `${money(CAPTAIN_MIN_BALANCE_CENTS)} JOD للخصومات اليدوية والاشتراكات فقط`, orderSettlementDebtPolicy: "يُسمح بتثبيت الطلب حتى يصبح رصيد الكابتن سالبًا؛ الطلب العادي والأوردر يخصمان 15%", lowBalanceWarning: `${money(CAPTAIN_LOW_BALANCE_WARNING_CENTS)} JOD`, negativeBalanceAction: "يُسجل الرصيد السالب الناتج عن الطلب مع إبقاء الكابتن نشطًا", fare: "الكابتن يستلم كامل قيمة الرحلة نقدًا من الزبون" }, confirmation: { method: "إعجاب كابتن تنزيل الطلب على رد تم المحدد", settlementAfterConfirmation: true, automatic: true } });
+  res.json({ orders, accepted, completed, openOrders, todayAccepted, orderMetrics: { total: orders, accepted, completed, openUnassigned: openOrders, todayAccepted, pendingConfirmation, scopes: { total: "accepted/completed and financially settled", openUnassigned: "active open orders without an assigned captain", todayAccepted: "financially settled orders by Asia/Amman calendar day" } }, pendingConfirmation, customerLeads, companyBalance: money(company.wallet_cents), companyWallet, companyEarnings: { total: money(companyEarnings.cents), entries: companyEarnings.entries }, wallets, ledgerMoves, cards: { issued: issuedCards, redeemed: redeemedCards, void: voidCards }, groupId: getSetting("group_id", null), rules: { normalOrders: { captainCashFromCustomer: "100%", producerWalletCredit: "12%", confirmingCaptainWalletDebit: "15%", companyWalletCredit: "3%" }, order: { captainCashFromCustomer: "100%", producerWalletCredit: "12%", confirmingCaptainWalletDebit: "15%", companyWalletCredit: "3%" }, debtPolicyEnabled: CAPTAIN_DEBT_POLICY_ENABLED, manualWalletDebitsEnabled: CAPTAIN_MANUAL_WALLET_CHANGES_ENABLED, debtLimit: `${money(CAPTAIN_MIN_BALANCE_CENTS)} JOD للخصومات اليدوية والاشتراكات فقط`, orderSettlementDebtPolicy: "يُسمح بتثبيت الطلب حتى يصبح رصيد الكابتن سالبًا؛ الطلب العادي والأوردر يخصمان 15%", lowBalanceWarning: `${money(CAPTAIN_LOW_BALANCE_WARNING_CENTS)} JOD`, negativeBalanceAction: "يُسجل الرصيد السالب الناتج عن الطلب مع إبقاء الكابتن نشطًا", fare: "الكابتن يستلم كامل قيمة الرحلة نقدًا من الزبون" }, confirmation: { method: "إعجاب كابتن تنزيل الطلب على رد تم المحدد", settlementAfterConfirmation: true, automatic: true } });
 });
 app.get("/api/admin/leads", requireAdmin, adminReadLimiter, v27AdminReadCache("leads", 2000), (req, res) => {
   const rows = db.prepare("SELECT id,phone,name,direction,travel_mode,travel_date,travelers_count,state,created_at,updated_at FROM customer_leads ORDER BY updated_at DESC LIMIT 200").all();

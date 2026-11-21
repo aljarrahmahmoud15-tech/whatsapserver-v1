@@ -9,6 +9,9 @@ const route = source.slice(routeStart, routeEnd);
 
 assert.match(source, /const PUBLIC_STATUS_CACHE_TTL_MS = Math\.max\(250, Math\.min\(5000,/);
 assert.match(source, /let publicStatusCache = \{ payload: null, expiresAt: 0 \};/);
+assert.match(route, /forceFresh = String\(req\.query\?\.fresh \|\| ""\) === "1"/);
+assert.match(route, /!forceFresh && Boolean\(publicStatusCache\.payload && publicStatusCache\.expiresAt > currentTime\)/);
+assert.match(route, /private, no-store, max-age=0/);
 assert.match(route, /publicStatusCache\.payload && publicStatusCache\.expiresAt > currentTime/);
 assert.match(route, /X-Status-Cache/);
 assert.match(route, /private, max-age=2, stale-while-revalidate=5/);
