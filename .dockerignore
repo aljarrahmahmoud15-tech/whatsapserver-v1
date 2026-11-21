@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+.git
+.gitignore
+.env
+.env.*
+data
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.wwebjs_auth
+.wwebjs_cache
+data-*
+README.private.md

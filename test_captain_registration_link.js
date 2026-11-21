@@ -1,0 +1,13 @@
+const assert = require('assert');
+const fs = require('fs');
+const server = fs.readFileSync('./server.js', 'utf8');
+const index = fs.readFileSync('./public/index.html', 'utf8');
+assert.match(server, /return `\$\{normalized \|\| PUBLIC_APP_URL\}\/captain\/register`;/);
+assert.match(server, /return `\$\{normalized \|\| PUBLIC_APP_URL\}\/captain\?invite=\$\{encodeURIComponent\(inviteToken\)\}`;/);
+assert.match(server, /captainLoginUrl\(baseUrl\)/);
+assert.match(index, /id="captain-public-invite-url"[^>]*value=""/);
+assert.ok(index.includes('window.location.origin}/captain'), 'invite URL follows this deployment origin');
+assert.match(index, /رابط شبكة التشغيل الموحد للكباتن/);
+assert.match(index, /هذا رابط واحد للكابتن الجديد والكابتن المسجل/);
+assert.ok(!index.includes('https://whatsapserver'), 'dashboard contains no hard-coded service host');
+console.log('direct captain registration link guardrails verified');

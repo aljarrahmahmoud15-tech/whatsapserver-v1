@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b0e" />
+  <meta name="description" content="بوابة ♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 الرسمية لشبكة التشغيل والنقل والخدمات اللوجستية" />
+  <title>♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 | بوابة شبكة التشغيل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#f7f1e7;
+      --muted:#aab1b1;
+      --dim:#687274;
+      --gold:#d7ad5b;
+      --gold-hi:#ffe3a3;
+      --gold-deep:#795a24;
+      --teal:#23d4c9;
+      --night:#080b0e;
+      --panel:rgba(13,18,21,.72);
+      --line:rgba(229,204,143,.20);
+      --line-cool:rgba(35,212,201,.18);
+      --shadow:0 30px 90px rgba(0,0,0,.55);
+    }
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--night)}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;background:var(--night) url('./aljarah-group-banner-v2.webp') center/cover fixed no-repeat;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,8,10,.26),rgba(6,8,10,.72) 74%,#080b0e 100%);z-index:-2}
+    body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 17% 18%,rgba(35,212,201,.11),transparent 26%),radial-gradient(circle at 83% 11%,rgba(215,173,91,.13),transparent 30%);mix-blend-mode:screen;z-index:-1}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    .portal{width:min(1280px,100%);margin:auto;padding:22px 28px 34px;position:relative}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 0 24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(215,173,91,.22))}
+    .brand-name{font-weight:800;letter-spacing:.2px;white-space:nowrap}
+    .brand-name b{display:block;font-size:18px;line-height:1.2;color:var(--gold-hi)}
+    .brand-name small{display:block;margin-top:4px;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.6px}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .live{display:flex;align-items:center;gap:8px;border:1px solid var(--line-cool);background:rgba(10,21,22,.5);border-radius:99px;padding:9px 14px;color:#b9ebe6;font-size:11px;font-weight:700}
+    .live i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(35,212,201,.11),0 0 16px var(--teal)}
+    .back{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:13px;color:var(--gold-hi);background:rgba(255,255,255,.035);font-size:20px;transition:.2s}
+    .back:hover{background:rgba(215,173,91,.12);transform:translateY(-2px)}
+    .stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:600px;border:1px solid var(--line);border-radius:34px;background:linear-gradient(125deg,rgba(8,12,14,.72),rgba(11,18,20,.38));box-shadow:var(--shadow);overflow:hidden;isolation:isolate}
+    .stage:before{content:"";position:absolute;inset:12px;border:1px solid rgba(215,173,91,.14);border-radius:25px;pointer-events:none}
+    .stage:after{content:"";position:absolute;inset:0;background:url('./aljarah-group-banner-v2.webp') center/cover no-repeat;opacity:.22;mix-blend-mode:screen;pointer-events:none;z-index:-1}
+    .copy{position:relative;padding:72px 70px 64px;z-index:2;display:flex;flex-direction:column;justify-content:center;max-width:770px}
+    .kicker{display:flex;align-items:center;gap:12px;color:var(--teal);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:23px}
+    .kicker:before{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--teal))}
+    h1{font-size:clamp(42px,6.4vw,84px);line-height:1.04;letter-spacing:-3px;margin:0 0 25px;font-weight:800}
+    h1 em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 28px rgba(215,173,91,.15)}
+    .intro{max-width:610px;color:#c2c8c6;font-size:15px;line-height:2.05;margin:0 0 34px}
+    .quick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 34px}
+    .chip{border:1px solid rgba(215,173,91,.18);border-radius:10px;background:rgba(215,173,91,.055);padding:8px 12px;color:#ded2b5;font-size:11px;font-weight:700}
+    .chip span{color:var(--teal);margin-left:4px}
+    .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;padding:15px 21px;border:1px solid transparent;font-weight:800;font-size:13px;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-main{color:#16130d;background:linear-gradient(135deg,var(--gold-hi),var(--gold));box-shadow:0 14px 35px rgba(215,173,91,.18)}
+    .btn-main:hover{box-shadow:0 18px 44px rgba(215,173,91,.34)}
+    .btn-support{color:#c9fbf6;background:rgba(35,212,201,.08);border-color:var(--line-cool)}
+    .btn-support:hover{background:rgba(35,212,201,.15);box-shadow:0 12px 30px rgba(35,212,201,.12)}
+    .btn-plain{color:#b9c0be;background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.11)}
+    .btn-plain:hover{background:rgba(255,255,255,.08)}
+    .arrow{font-size:18px;line-height:0;transform:translateY(-1px)}
+    .emblem-zone{position:relative;display:grid;place-items:center;min-height:600px;padding:38px;z-index:1}
+    .emblem-zone:before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,rgba(215,173,91,.13),transparent 63%);filter:blur(5px)}
+    .emblem-frame{position:relative;width:min(315px,78%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,226,161,.92),rgba(121,90,36,.62) 42%,rgba(35,212,201,.55));padding:2px;box-shadow:0 0 0 14px rgba(215,173,91,.035),0 28px 75px rgba(0,0,0,.6),0 0 55px rgba(35,212,201,.08)}
+    .emblem-frame:after{content:"";position:absolute;inset:15px;border:1px solid rgba(255,226,161,.42);border-radius:50%;pointer-events:none}
+    .emblem-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 42% 27%,#2b3233,#101518 62%,#080b0e);display:grid;place-items:center;overflow:hidden}
+    .emblem-inner:before{content:"";position:absolute;width:245px;height:245px;border-radius:50%;background:url('./aljarah-logo-mark-clean.webp') center/contain no-repeat;opacity:.20;filter:sepia(1) saturate(.8);transform:rotate(-9deg)}
+    .emblem-inner img{position:relative;width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,0,0,.42));animation:float 7s ease-in-out infinite}
+    .orbit{position:absolute;inset:-27px;border:2px solid rgba(98,223,153,.34);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(26deg);animation:spin 6s linear infinite;will-change:transform}
+    .orbit:after{content:"";position:absolute;right:17%;top:-5px;width:9px;height:9px;border-radius:50%;background:#62df99;box-shadow:0 0 8px #62df99,0 0 22px #62df99}
+    .emblem-caption{position:absolute;bottom:38px;left:0;right:0;text-align:center;color:#8c9594;font-size:9px;letter-spacing:3px;font-weight:800}
+    .rail{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+    .rail-card{display:flex;align-items:center;gap:15px;border:1px solid rgba(255,255,255,.10);background:rgba(7,11,13,.55);border-radius:18px;padding:15px 17px;backdrop-filter:blur(12px)}
+    .rail-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(215,173,91,.22);color:var(--gold-hi);font-weight:800;font-size:13px}
+    .rail-card strong{display:block;font-size:12px;margin-bottom:3px;color:#e9e3d7}.rail-card span{display:block;font-size:10px;color:var(--dim)}
+    .below{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:17px}
+    .panel{border:1px solid rgba(255,255,255,.10);background:rgba(9,14,16,.72);border-radius:24px;padding:25px;box-shadow:0 15px 45px rgba(0,0,0,.16);backdrop-filter:blur(13px)}
+    .panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:17px}.panel-head h2{margin:0;color:var(--gold-hi);font-size:17px}.panel-head p{margin:0;color:var(--dim);font-size:10px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{border:1px solid rgba(215,173,91,.13);border-radius:15px;padding:14px;background:linear-gradient(145deg,rgba(215,173,91,.07),rgba(255,255,255,.025));min-height:116px}.step b{display:block;color:var(--teal);font-size:10px;letter-spacing:1px;margin-bottom:13px}.step strong{display:block;font-size:12px;color:#e9e3d7;margin-bottom:6px}.step span{display:block;color:#909897;font-size:10px;line-height:1.7}
+    .manifest{display:grid;gap:12px}.manifest-line{display:flex;align-items:flex-start;gap:11px;color:#bcc4c2;font-size:11px;line-height:1.8}.manifest-line i{font-style:normal;color:var(--gold-hi);font-size:16px;line-height:1.2}
+    .notice{margin-top:17px;border:1px solid rgba(35,212,201,.16);border-radius:18px;padding:14px 16px;color:#a8d9d4;background:rgba(35,212,201,.045);font-size:11px;line-height:1.9}
+    .footer{display:flex;align-items:center;justify-content:space-between;gap:18px;color:#697170;font-size:10px;padding:21px 4px 0}.footer strong{color:#a7aaa6;font-weight:700}
+    .toast{position:fixed;z-index:10;bottom:24px;right:24px;left:24px;max-width:460px;margin:auto;padding:15px 17px;border:1px solid rgba(215,173,91,.35);border-radius:15px;background:rgba(17,22,23,.95);box-shadow:var(--shadow);color:#efe4cb;text-align:center;font-size:12px;transform:translateY(150%);transition:.35s}.toast.show{transform:translateY(0)}
+    .access-backdrop{position:fixed;inset:0;z-index:20;background:rgba(3,6,8,.68);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .24s ease}.access-backdrop.open{opacity:1;pointer-events:auto}
+    .access-drawer{position:absolute;top:0;bottom:0;right:0;width:min(520px,100%);padding:24px;overflow:auto;background:linear-gradient(155deg,rgba(24,29,29,.94),rgba(7,12,14,.96));border-left:1px solid rgba(255,226,161,.24);box-shadow:-22px 0 75px rgba(0,0,0,.52);transform:translateX(105%);transition:transform .34s cubic-bezier(.23,1,.32,1)}.access-backdrop.open .access-drawer{transform:translateX(0)}
+    .drawer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1)}.drawer-kicker{display:flex;align-items:center;gap:9px;color:var(--teal);font-size:9px;font-weight:800;letter-spacing:1.6px}.drawer-kicker i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px var(--teal)}.drawer-top h2{margin:12px 0 5px;color:var(--gold-hi);font-size:26px;line-height:1.2}.drawer-top p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}.drawer-close{width:39px;height:39px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.045);color:var(--gold-hi);font-size:22px;cursor:pointer;transition:.2s}.drawer-close:hover{background:rgba(215,173,91,.12);transform:rotate(4deg)}
+    .access-seal{display:flex;align-items:center;gap:9px;margin:18px 0;padding:12px 13px;border:1px solid rgba(35,212,201,.17);border-radius:15px;background:rgba(35,212,201,.045);color:#a8d9d4;font-size:10px;line-height:1.7}.access-seal b{display:block;color:#d5f5f1;margin-bottom:2px}.seal-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:rgba(35,212,201,.12);color:var(--teal);font-size:15px;flex:none}
+    .access-links{display:grid;gap:10px}.access-link{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid rgba(255,255,255,.11);border-radius:17px;background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018));transition:transform .2s,border-color .2s,background .2s}.access-link:hover{transform:translateX(-4px);border-color:rgba(215,173,91,.5);background:linear-gradient(135deg,rgba(215,173,91,.14),rgba(255,255,255,.03))}.access-link-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(215,173,91,.23);border-radius:13px;color:var(--gold-hi);background:rgba(215,173,91,.08);font-size:16px;flex:none}.access-link-copy{min-width:0;flex:1}.access-link-copy strong{display:block;color:#f1e8d8;font-size:12px;margin-bottom:3px}.access-link-copy span{display:block;color:#87918e;font-size:10px;line-height:1.6}.access-arrow{color:var(--gold-hi);font-size:18px}.drawer-section-label{color:#73807c;font-size:9px;font-weight:800;letter-spacing:1.4px;margin:22px 0 10px}.group-link-box{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(215,173,91,.16);border-radius:14px;background:rgba(0,0,0,.2)}.group-link-box input{min-width:0;flex:1;border:0;background:transparent;color:#c9beb0;direction:ltr;text-align:left;font:10px ui-monospace,monospace;padding:7px;outline:0}.copy-link{border:1px solid rgba(215,173,91,.27);border-radius:10px;background:rgba(215,173,91,.1);color:var(--gold-hi);font:inherit;font-size:10px;font-weight:700;padding:9px 10px;cursor:pointer;white-space:nowrap}.drawer-foot{margin-top:22px;padding-top:17px;border-top:1px solid rgba(255,255,255,.09);color:#697572;font-size:9px;line-height:1.8}.drawer-foot strong{color:#aeb8b2}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:940px){body{background-image:url('./aljarah-portal-bg-mobile-v2.webp');background-attachment:scroll}.portal{padding:15px 13px 28px}.nav{padding-bottom:17px}.stage{grid-template-columns:1fr;min-height:auto;border-radius:27px}.copy{padding:46px 27px 27px;max-width:none}.emblem-zone{min-height:360px;padding:18px 28px 55px}.emblem-frame{width:min(260px,65vw)}.rail{grid-template-columns:repeat(3,1fr);position:absolute;bottom:15px;left:24px;right:24px;margin:0}.rail-card{padding:10px;display:block;text-align:center}.rail-icon{margin:0 auto 6px;width:31px;height:31px;border-radius:9px}.rail-card strong{font-size:10px}.rail-card span{font-size:8px}.below{grid-template-columns:1fr}.footer{flex-direction:column;align-items:flex-start}.stage:after{background-image:url('./aljarah-portal-bg-mobile-v2.webp')}}
+    @media(max-width:560px){.brand-mark{width:44px;height:44px}.brand-name b{font-size:15px}.brand-name small{font-size:8px}.live{font-size:9px;padding:8px 10px}.back{width:36px;height:36px}.nav-right{gap:7px}.copy{padding:39px 21px 23px}.kicker{font-size:9px;letter-spacing:1.4px;margin-bottom:17px}.kicker:before{width:28px}h1{font-size:45px;letter-spacing:-2px;line-height:1.08}.intro{font-size:13px;line-height:2;margin-bottom:24px}.quick{gap:7px;margin-bottom:25px}.chip{font-size:9px;padding:7px 9px}.actions{display:grid;grid-template-columns:1fr;gap:9px}.btn{width:100%;font-size:12px;padding:14px 16px}.emblem-zone{min-height:330px;padding-bottom:74px}.emblem-frame{width:220px}.emblem-caption{bottom:44px;font-size:8px}.rail{left:13px;right:13px;gap:7px}.rail-card{border-radius:13px;padding:9px 4px}.rail-card strong{font-size:8px}.rail-card span{font-size:7px}.panel{padding:19px 16px;border-radius:19px}.steps{grid-template-columns:1fr}.step{min-height:auto;padding:13px}.panel-head h2{font-size:15px}.footer{font-size:9px}.access-drawer{padding:18px 14px}.drawer-top h2{font-size:22px}.access-link{padding:12px}.group-link-box input{font-size:8px}.copy-link{font-size:9px;padding:8px}}
+  </style>
+  <style>
+    .portal{padding-top:18px}.nav{position:sticky;top:0;z-index:4;padding:10px 0 18px;background:linear-gradient(180deg,rgba(8,11,14,.96),rgba(8,11,14,.78),transparent);backdrop-filter:blur(10px)}.stage,.rail-card{box-shadow:0 18px 55px rgba(0,0,0,.28)}.actions{gap:10px}.btn{min-height:46px}.rail{margin-top:20px}.rail-card{min-height:74px}.rail-card p{line-height:1.7}
+    @media(max-width:820px){.portal{padding:14px 14px 28px}.nav{position:static}.stage{grid-template-columns:1fr;min-height:0}.copy{padding:45px 28px 38px}.emblem-zone{min-height:330px;padding:25px}.emblem-caption{bottom:18px}.rail{grid-template-columns:1fr}.stage:before{inset:8px}}
+    @media(max-width:560px){.brand-name b{font-size:16px}.nav-right{gap:7px}.live{padding:8px 10px;font-size:10px}.back{width:36px;height:36px}.copy{padding:35px 21px 30px}.copy h1{font-size:42px;letter-spacing:-1.5px}.intro{font-size:13px}.actions{display:grid;grid-template-columns:1fr}.btn{width:100%}.emblem-frame{width:min(250px,78vw)}}
+  </style>
+</head>
+<body>
+  <main class="portal">
+    <header class="nav">
+      <a class="brand" href="/" aria-label="لوحة ♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟">
+        <img class="brand-mark" src="./aljarah-logo-mark-clean.webp" alt="علامة ♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟" />
+        <span class="brand-name"><b>♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟</b><small>شبكة النقل والخدمات اللوجستية</small></span>
+      </a>
+      <div class="nav-right">
+        <div class="live"><i></i><span>البوابة الرسمية</span></div>
+        <a class="back" href="/" aria-label="العودة إلى اللوحة">⌁</a>
+      </div>
+    </header>
+
+    <section class="stage" aria-labelledby="page-title">
+      <div class="copy">
+        <div class="kicker">AL-JARAH OPERATIONS NETWORK</div>
+        <h1 id="page-title">ادخل إلى<br><em>المسار الرسمي.</em></h1>
+        <p class="intro">بوابة تشغيل مصممة لتنظيم الطلبات والرحلات والخدمات اللوجستية في مساحة واحدة. وضوح في كل طلب، سرعة في كل قبول، وسجل منظم لكل خطوة.</p>
+        <div class="quick" aria-label="خصائص الشبكة">
+          <div class="chip"><span>01</span> طلب موحّد</div>
+          <div class="chip"><span>02</span> قبول منضبط</div>
+          <div class="chip"><span>03</span> تسوية مسجّلة</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-main" id="joinBtn"><span>الدخول إلى شبكة التشغيل</span><span class="arrow">←</span></button>
+          <a class="btn btn-support" href="./support.html"><span>خدمة العملاء داخل النظام</span><span class="arrow">↗</span></a>
+          <a class="btn btn-plain" href="/">لوحة ♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟</a>
+        </div>
+      </div>
+
+      <div class="emblem-zone" aria-label="العلامة الرسمية">
+        <div class="emblem-frame">
+          <div class="emblem-inner"><img src="./aljarah-logo-mark-clean.webp" alt="الشعار الرسمي ل♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟" /></div>
+          <div class="orbit"></div>
+        </div>
+        <div class="emblem-caption">MOVE WITH PRECISION</div>
+        <div class="rail">
+          <div class="rail-card"><div class="rail-icon">01</div><div><strong>شبكة موحّدة</strong><span>كل العمليات في مسار واحد</span></div></div>
+          <div class="rail-card"><div class="rail-icon">02</div><div><strong>قبول فوري</strong><span>أول «تم» يثبت الرحلة</span></div></div>
+          <div class="rail-card"><div class="rail-icon">03</div><div><strong>سجل واضح</strong><span>كل حركة محفوظة</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="access-backdrop" id="accessBackdrop" aria-hidden="true">
+      <aside class="access-drawer" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+        <div class="drawer-top">
+          <div>
+            <div class="drawer-kicker"><i></i> PRIVATE ACCESS GATE</div>
+            <h2 id="accessTitle">بوابة الوصول الخاصة</h2>
+            <p>اختر المسار المناسب، وكل رابط يفتح المساحة المرتبطة به مباشرة.</p>
+          </div>
+          <button class="drawer-close" id="closeAccess" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div class="access-seal"><span class="seal-icon">⌁</span><span><b>مسار موثّق داخل شبكة ♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟</b>التسجيل لأول مرة يمر بموافقة الشركة، وبعدها يكون الدخول بالرقم والرقم السري.</span></div>
+        <div class="drawer-section-label">SELECT YOUR ROUTE / اختر المسار</div>
+        <div class="access-links">
+          <a class="access-link" href="/captain/register">
+            <span class="access-link-icon">♧</span><span class="access-link-copy"><strong>تسجيل Captain لأول مرة</strong><span>سجّل اسمك ورقمك واختر رقمًا سريًا من 5 أرقام. بعد موافقة الشركة يصبح الحساب جاهزًا للدخول.</span></span><span class="access-arrow">←</span>
+          </a>
+          <a class="access-link" href="/captain?mode=login">
+            <span class="access-link-icon">↪</span><span class="access-link-copy"><strong>الدخول إلى Captain</strong><span>للكابتن المسجل مسبقًا: أدخل نفس الرقم الذي سجلت به والرقم السري فقط.</span></span><span class="access-arrow">←</span>
+          </a>
+          <a class="access-link" href="./support.html">
+            <span class="access-link-icon">✦</span><span class="access-link-copy"><strong>مسار الراكب وخدمة العملاء</strong><span>سجّل طلب نقل أو أرسل استفسارًا إلى مكتب الخدمة الداخلي.</span></span><span class="access-arrow">←</span>
+          </a>
+          <a class="access-link" href="#network-info" onclick="closeAccessPanel()">
+            <span class="access-link-icon">i</span><span class="access-link-copy"><strong>معلومات الشبكة</strong><span>تعرّف على آلية الطلب، القبول، والتوثيق قبل البدء.</span></span><span class="access-arrow">←</span>
+          </a>
+        </div>
+<div class="drawer-foot"><strong>للكابتن المعتمد:</strong> استخدم رابط التسجيل أولًا. بعد الموافقة، سيصلك رابط الدخول وتتم إضافتك إلى القروب التشغيلي وفق صلاحيتك.</div>
+      </aside>
+    </section>
+
+    <section class="below" id="network-info">
+      <div class="panel">
+        <div class="panel-head"><div><h2>كيف يبدأ المسار؟</h2><p>تجربة تشغيل مبنية على ثلاث لحظات واضحة</p></div></div>
+        <div class="steps">
+          <div class="step"><b>01 / REQUEST</b><strong>ينزل الطلب</strong><span>السعر، المسار، الوقت والتفاصيل في صياغة واحدة.</span></div>
+          <div class="step"><b>02 / CONFIRM</b><strong>يُثبت القبول</strong><span>أول كابتن معتمد يرد «تم» ويُغلق التكرار.</span></div>
+          <div class="step"><b>03 / RECORD</b><strong>يُسجّل الأثر</strong><span>المحفظة والتسوية وسجل الرحلة يتحدث تلقائيًا.</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h2>هوية القروب</h2><p>♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 | شبكة التشغيل الرسمية</p></div></div>
+        <div class="manifest">
+          <div class="manifest-line"><i>✦</i><span>الطلبات الرسمية فقط، والقبول بكتابة «تم» بوضوح.</span></div>
+          <div class="manifest-line"><i>✦</i><span>الاحترام والدقة أساس كل رحلة وكل تواصل.</span></div>
+          <div class="manifest-line"><i>✦</i><span>خدمة العملاء وطلبات البطاقات عبر النظام الداخلي.</span></div>
+        </div>
+        <div class="notice">الشعار والعلامة المائية جزء من هوية ♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟. لا يوجد اتصال هاتفي من هذه البوابة؛ الرسائل تُدار من داخل النظام.</div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>© 2026 <strong>♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟</strong> — بوابة تشغيل موحّدة</span><span>نقل أسرع · تنظيم أدق · حضور مختلف</span></footer>
+  </main>
+  <div class="toast" id="toast">رابط القروب غير متاح حاليًا. استخدم خدمة العملاء داخل النظام.</div>
+  <script>
+    const captainInvite = new URLSearchParams(location.search).get('invite');
+    if(captainInvite){document.querySelectorAll('.access-link[href="/captain/register"],.access-link[href="/captain"]').forEach(link=>{link.href=link.getAttribute('href')+'?invite='+encodeURIComponent(captainInvite)});}
+    const joinBtn = document.getElementById('joinBtn');
+    const toast = document.getElementById('toast');
+    const accessBackdrop = document.getElementById('accessBackdrop');
+    const closeAccess = document.getElementById('closeAccess');
+    function openAccess(){accessBackdrop.classList.add('open');accessBackdrop.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';closeAccess.focus()}
+    function closeAccessPanel(){accessBackdrop.classList.remove('open');accessBackdrop.setAttribute('aria-hidden','true');document.body.style.overflow='';joinBtn.focus()}
+    joinBtn.addEventListener('click', openAccess);
+    closeAccess.addEventListener('click', closeAccessPanel);
+    accessBackdrop.addEventListener('click', (event) => { if(event.target === accessBackdrop) closeAccessPanel(); });
+    document.addEventListener('keydown', (event) => { if(event.key === 'Escape' && accessBackdrop.classList.contains('open')) closeAccessPanel(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('./admin.html', 'utf8');
+assert.match(html, /async function restoreAdminSession\(\)/);
+assert.match(html, /fetch\('\/api\/admin\/bot\/status',\{credentials:'same-origin',cache:'no-store'\}\)/);
+assert.match(html, /if\(response\.ok\)\{sessionAuthenticated=true;showApp\(\);return true\}/);
+assert.match(html, /function bootstrap\(\)\{token='';sessionAuthenticated=false;setupPasswordAssist\(\);void restoreAdminSession\(\)\}/);
+assert.match(html, /function logout\(\)\{[\s\S]*?\/api\/auth\/logout/);
+assert.doesNotMatch(html, /localStorage\.setItem\(['"](?:adminPassword|password|adminToken)/i);
+assert.match(html, /if\(!sessionAuthenticated\)return/, 'cookie-session UI polling must not depend on a bearer token');
+assert.match(html, /async function logout\(\)[\s\S]*?\/api\/auth\/logout/, 'logout must invalidate the server cookie session');
+console.log('admin session persistence and password-safety guard: PASS');

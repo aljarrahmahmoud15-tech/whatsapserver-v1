@@ -1,0 +1,17 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const server = fs.readFileSync('server.js', 'utf8');
+const owner = fs.readFileSync('public/index.html', 'utf8');
+const captain = fs.readFileSync('public/captain.html', 'utf8');
+assert.match(server, /const COMPANY_BRAND_NAME = "♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟"/);
+assert.match(server, /const COMPANY_BRAND_ENGLISH = "♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟"/);
+assert.match(server, /`┃ \$\{COMPANY_BRAND_NAME\} \| بوابة التشغيل الرسمية`/);
+assert.match(owner, /♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟/);
+assert.match(captain, /♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟/);
+assert.doesNotMatch(server, /العزوة/);
+assert.doesNotMatch(owner, /العزوة/);
+assert.doesNotMatch(captain, /العزوة/);
+assert.doesNotMatch(server, /وصلني|waslni|wasselni/i);
+assert.doesNotMatch(owner, /وصلني|waslni|wasselni/i);
+assert.doesNotMatch(captain, /وصلني|waslni|wasselni/i);
+console.log('♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 branding guardrails verified');

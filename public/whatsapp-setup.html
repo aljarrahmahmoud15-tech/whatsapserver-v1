@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>إعداد WhatsApp · ♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071321;--panel:#10243a;--panel2:#0c1d30;--line:#294561;--text:#f4f8ff;--muted:#a5b8cc;--accent:#45ddb0;--blue:#65b9ff;--warn:#f7cb75;--danger:#ff7788}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% -10%,#16433e 0,transparent 28rem),radial-gradient(circle at 5% 10%,#18385b 0,transparent 30rem),var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--text)}main{width:min(100%,980px);margin:auto;padding:22px 16px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:13px;background:#173951;display:grid;place-items:center;color:var(--accent);font-weight:900}.brand strong{display:block}.brand small{color:var(--muted)}a{color:#8fd2ff}.card{background:linear-gradient(145deg,rgba(16,36,58,.97),rgba(12,29,48,.97));border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 18px 48px #0003}.hero{border-color:#326b72}.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.04em}h1{font-size:26px;margin:8px 0}h2{font-size:19px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:13px;background:var(--panel2);padding:14px}.metric span{display:block;color:var(--muted);font-size:13px}.metric b{display:block;margin-top:8px;overflow-wrap:anywhere;direction:ltr;text-align:right}.step{display:flex;align-items:flex-start;gap:12px}.step-no{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#174d46;color:var(--accent);font-weight:bold}.step-copy{flex:1;min-width:0}label{display:block;margin:12px 0 6px;color:#d6e5f4}input{width:100%;border:1px solid #315573;border-radius:11px;background:#091a2c;color:var(--text);padding:12px;font:inherit}input:focus{outline:2px solid #45ddb077;border-color:var(--accent)}input[readonly]{color:#b7cce0;background:#0c1d30}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}button{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;background:var(--accent);color:#06251d;cursor:pointer}button.secondary{background:#1b3855;color:var(--text);border:1px solid #365873}button:disabled{opacity:.5;cursor:not-allowed}.notice{white-space:pre-line;padding:11px 13px;border-radius:11px;background:#14304a;border:1px solid #315573;color:var(--muted);line-height:1.7;margin-top:12px;overflow-wrap:anywhere}.notice.ok{background:#103d37;border-color:#2d987c;color:#c9ffed}.notice.error{background:#482633;border-color:#955065;color:#ffd7df}.notice.warn{background:#42371c;border-color:#78622d;color:#ffe8ad}.check{display:flex;align-items:flex-start;gap:9px;line-height:1.7;margin-top:14px;color:#d6e5f4}.check input{width:auto;margin-top:4px;accent-color:var(--accent)}.qr{display:block;width:min(100%,480px);height:570px;border:1px solid #5479a9;border-radius:14px;background:#fff;margin:14px auto 0}.qr.hidden,[hidden]{display:none!important}.small{font-size:12px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{margin:0}.danger{background:#7e3444;color:#ffe6eb}.external{direction:ltr;text-align:left}.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}@media(max-width:600px){main{padding:14px 10px 36px}.card{padding:16px}.top{align-items:flex-start}.hero h1{font-size:23px}.qr{height:500px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true">و</div><div><strong>♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 · إعداد WhatsApp</strong><small>إعداد مستقل لبوت واحد وقروب واحد</small></div></div><a href="/admin.html">لوحة الإدارة</a></header>
+  <section id="loginCard" class="card" hidden>
+    <span class="eyebrow">دخول المالك</span><h1>إدارة اتصال WhatsApp</h1><p class="muted">هذه الصفحة محمية بجلسة المالك. لا تستخدم رمز API هنا.</p>
+    <form id="loginForm"><label for="username">اسم المستخدم</label><input id="username" autocomplete="username" required><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required><div class="row"><button type="submit">تسجيل الدخول</button></div></form>
+    <div id="loginMsg" class="notice" role="status" aria-live="polite"></div>
+  </section>
+  <section id="setupApp" hidden>
+    <section class="card hero"><span class="eyebrow">تهيئة النسخة المستقلة</span><h1>رقم البوت وقروب «اسم القروب المهيأ»</h1><p class="muted">اتبع الخطوات بالترتيب. فحص الدعوة لا يضيف البوت إلى القروب. حفظ معرّف القروب يطلب إعادة تشغيل الخدمة قبل خطوة الانضمام، حتى يبقى القروب هو الوجهة الوحيدة المسموحة.</p><div id="connectionState" class="notice">جارٍ فحص حالة الاتصال…</div><div class="grid" style="margin-top:12px"><div class="metric"><span>رقم البوت المحدد</span><b id="botPhone">—</b></div><div class="metric"><span>الرقم المتصل حالياً</span><b id="connectedPhone">غير متصل</b></div></div></section>
+    <section class="card"><div class="step"><span class="step-no">1</span><div class="step-copy"><h2>اربط رقم البوت</h2><p class="muted">اضغط لتوليد رابط QR مؤقت وآمن، ثم امسحه من هاتف الرقم المحدد: WhatsApp ← الأجهزة المرتبطة ← ربط جهاز. لا تشارك الرابط أو الرمز مع أحد.</p><div class="actions"><button id="qrButton" type="button" class="secondary">عرض QR مؤقت</button></div><div id="qrMsg" class="notice">لم يُطلب QR بعد.</div><iframe id="qrFrame" class="qr hidden" title="QR ربط WhatsApp" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe></div></div></section>
+    <section class="card"><div class="step"><span class="step-no">2</span><div class="step-copy"><h2>تحقق من رابط القروب</h2><p class="muted">أدخل رابط الدعوة الذي زودتني به. ستظهر معاينة الاسم والمعرّف وعدد الأعضاء فقط؛ لن ينضم البوت في هذه الخطوة.</p><label for="groupName">اسم القروب المطلوب</label><input id="groupName" value="" placeholder="أدخل اسم القروب بعد التحقق من الدعوة"><input id="inviteLink" type="hidden" value=""><div class="actions row"><button id="inspectButton" type="button" class="secondary" disabled>تحقق من الدعوة</button></div><div id="invitePreview" class="notice">لم يتم التحقق من رابط.</div></div></div></section>
+    <section class="card"><div class="step"><span class="step-no">3</span><div class="step-copy"><h2>اعتمد هذا القروب وحده</h2><p class="muted">يحفظ الخادم معرّف القروب في ملف إعداد محلي مستبعد من Git. لا يُحفظ رابط الدعوة. قد تتطلب هذه الخطوة إعادة تشغيل الخدمة قبل أن يصبح القروب مسموحاً.</p><label class="check"><input id="allowlistConfirm" type="checkbox"><span>أؤكد أن المعاينة تخص القروب الذي أدخلته، وأوافق على جعله القروب الوحيد المسموح لهذه النسخة. لن تتم عضوية البوت في هذه الخطوة.</span></label><div class="actions row"><button id="saveGroupButton" type="button" disabled>حفظ معرّف القروب</button></div><div id="saveMsg" class="notice">تحقق من رابط الدعوة أولاً.</div></div></div></section>
+    <section class="card"><div class="step"><span class="step-no">4</span><div class="step-copy"><h2>أدخل البوت إلى القروب</h2><p class="muted">بعد حفظ المعرّف وإعادة تشغيل الخدمة إذا طُلب ذلك، أعد التحقق من رابط الدعوة. هذا الإجراء يضيف رقم البوت إلى القروب المحدد فقط؛ لا يرسل رسالة ترحيب أو إعلاناً.</p><label class="check"><input id="joinConfirm" type="checkbox"><span>أؤكد انضمام رقم البوت المحدد إلى القروب بعد مطابقة الرابط والاسم والمعرّف الحي.</span></label><div class="actions row"><button id="joinButton" type="button" class="danger" disabled>انضمام البوت وربط القروب</button></div><div id="joinMsg" class="notice">الانضمام متوقف حتى اعتماد المعرّف والتحقق من الدعوة.</div></div></div></section>
+  </section>
+  <p class="foot">روابط الدعوة ورموز QR لا تُعرض في السجلات أو تُحفظ في ملفات المشروع العامة.</p>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let state = null;
+  let verifiedInvite = null;
+  let saving = false;
+  let joining = false;
+  let qrBusy = false;
+  let statusTimer = null;
+  const groupName = $('groupName').value;
+  async function api(url, options = {}) {
+    const response = await fetch(url, { ...options, credentials: 'same-origin', cache: 'no-store', headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) } });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) { const error = new Error(payload.error || `تعذر إتمام العملية (${response.status})`); error.status = response.status; throw error; }
+    return payload;
+  }
+  function setNotice(id, message, kind = '') { const node = $(id); node.className = `notice${kind ? ` ${kind}` : ''}`; node.textContent = message; }
+  function clearInvite() { verifiedInvite = null; $('allowlistConfirm').checked = false; $('joinConfirm').checked = false; $('invitePreview').textContent = 'لم يتم التحقق من رابط.'; $('invitePreview').className = 'notice'; refreshButtons(); }
+  function refreshButtons() {
+    const hasInvite = Boolean(verifiedInvite && state);
+    const inviteMatchesSaved = Boolean(hasInvite && state.groupId && verifiedInvite.groupId === state.groupId);
+    $('inspectButton').disabled = !state?.whatsappReady || !state?.identityMatches || !String($('inviteLink').value || '').trim();
+    $('saveGroupButton').disabled = !hasInvite || saving || !($('allowlistConfirm').checked) || Boolean(state.groupId && !inviteMatchesSaved);
+    $('joinButton').disabled = !inviteMatchesSaved || joining || !($('joinConfirm').checked) || !state?.whatsappReady || !state?.identityMatches || state?.activeGroupId !== state?.groupId;
+  }
+  function showLogin(message = '') { $('loginCard').hidden = false; $('setupApp').hidden = true; if (message) setNotice('loginMsg', message, 'error'); }
+  function showSetup() {
+    $('loginCard').hidden = true; $('setupApp').hidden = false;
+    if (!statusTimer) statusTimer = window.setInterval(() => {
+      if ($('setupApp').hidden || document.visibilityState !== 'visible' || saving || joining) return;
+      loadState().catch((error) => { if (error.status === 401) showLogin('انتهت جلسة المالك؛ سجّل الدخول مجدداً.'); });
+    }, 5000);
+  }
+  function renderState(data) {
+    if (state && (state.whatsappReady !== data.whatsappReady || state.identityMatches !== data.identityMatches || state.connectedPhone !== data.connectedPhone || state.groupId !== data.groupId || state.activeGroupId !== data.activeGroupId)) {
+      verifiedInvite = null;
+      $('allowlistConfirm').checked = false;
+      $('joinConfirm').checked = false;
+      setNotice('invitePreview', 'تغيرت حالة الاتصال أو إعداد القروب؛ أعد فحص رابط الدعوة قبل المتابعة.', 'warn');
+    }
+    state = data;
+    $('botPhone').textContent = data.botPhone || 'غير محدد';
+    $('connectedPhone').textContent = data.connectedPhone || (data.whatsappReady ? 'متصل' : 'غير متصل');
+    if ($('groupId')) $('groupId').textContent = data.groupId || 'غير محدد بعد';
+    $('groupName').value = data.groupName || groupName;
+    const identityOk = data.whatsappReady && data.identityMatches;
+    const connectionMessage = !data.whatsappReady ? `حالة WhatsApp: ${data.whatsappState || 'بانتظار الاتصال'} · اربط الرقم المحدد عبر QR.` : identityOk ? 'رقم WhatsApp المتصل يطابق رقم البوت المحدد.' : 'الرقم المتصل لا يطابق الرقم المحدد؛ أوقف الإعداد وافصل الجلسة قبل المتابعة.';
+    setNotice('connectionState', connectionMessage, identityOk ? 'ok' : data.whatsappReady ? 'error' : 'warn');
+    if (data.groupId) {
+      setNotice('saveMsg', data.groupBound ? 'معرّف القروب محفوظ ومسموح لهذه النسخة. لم ينضم البوت بعد؛ أعد فحص الدعوة ثم أكمل خطوة الانضمام.' : 'معرّف القروب محفوظ في الإعدادات؛ تحقق من حالة الخدمة قبل الانضمام.', data.groupBound ? 'ok' : 'warn');
+    }
+    refreshButtons();
+  }
+  async function loadState() {
+    const data = await api('/api/admin/whatsapp/setup-state');
+    renderState(data);
+    showSetup();
+  }
+  $('loginForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    $('loginMsg').textContent = 'جارٍ التحقق…';
+    try {
+      await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ username: $('username').value.trim(), password: $('password').value, panel: 'classic' }) });
+      $('password').value = '';
+      await loadState();
+    } catch (error) { setNotice('loginMsg', error.message, 'error'); }
+  });
+  $('qrButton').addEventListener('click', async () => {
+    if (qrBusy) return;
+    qrBusy = true; $('qrButton').disabled = true; setNotice('qrMsg', 'جارٍ طلب رابط QR مؤقت…');
+    try {
+      const data = await api('/api/admin/qr-temporary-link', { method: 'POST' });
+      const url = new URL(data.url);
+      if (url.origin !== location.origin || url.pathname !== '/qr' || !url.searchParams.get('access')) throw new Error('رابط QR غير صالح أو غير آمن.');
+      $('qrFrame').src = url.href; $('qrFrame').classList.remove('hidden');
+      setNotice('qrMsg', 'QR مؤقت ظاهر داخل الصفحة. امسحه من هاتف الرقم المحدد؛ لا ترسل الرابط لأحد.', 'ok');
+    } catch (error) { setNotice('qrMsg', error.message, 'error'); }
+    finally { qrBusy = false; $('qrButton').disabled = false; }
+  });
+  $('inviteLink').addEventListener('input', clearInvite);
+  $('allowlistConfirm').addEventListener('change', refreshButtons);
+  $('joinConfirm').addEventListener('change', refreshButtons);
+  $('inspectButton').addEventListener('click', async () => {
+    $('allowlistConfirm').checked = false; $('joinConfirm').checked = false;
+    $('inspectButton').disabled = true; setNotice('invitePreview', 'جارٍ فحص رابط الدعوة مع WhatsApp…');
+    try {
+      const data = await api('/api/admin/whatsapp/setup-group/inspect', { method: 'POST', body: JSON.stringify({ inviteLink: $('inviteLink').value.trim(), groupName }) });
+      verifiedInvite = data.invite;
+      const alreadyAllowed = Boolean(data.configured);
+      const size = data.invite.size === null ? 'غير متاح' : `${data.invite.size} عضواً`;
+      setNotice('invitePreview', `تم التحقق من القروب «${data.invite.groupName}». الأعضاء: ${size}. ${alreadyAllowed ? 'القروب مطابق للإعداد الحالي.' : 'المعاينة فقط؛ لم يتم الانضمام أو الحفظ بعد.'}`, 'ok');
+    } catch (error) { verifiedInvite = null; setNotice('invitePreview', error.message, 'error'); }
+    finally { refreshButtons(); }
+  });
+  $('saveGroupButton').addEventListener('click', async () => {
+    if (!verifiedInvite || saving || !$('allowlistConfirm').checked) return;
+    saving = true; refreshButtons(); setNotice('saveMsg', 'جارٍ إعادة التحقق من الدعوة وحفظ معرّف القروب…');
+    try {
+      const data = await api('/api/admin/whatsapp/setup-group/save', { method: 'POST', body: JSON.stringify({ inviteLink: $('inviteLink').value.trim(), groupName, expectedGroupId: verifiedInvite.groupId, expectedSize: verifiedInvite.size, confirmation: 'SAVE_WHATSAPP_GROUP_ALLOWLIST' }) });
+      if (data.restartRequired) {
+        setNotice('saveMsg', `تم حفظ «${data.groupName}» كالقروب الوحيد المسموح. لم ينضم البوت بعد. أعد تشغيل الخدمة، ثم افتح هذه الشاشة وأعد التحقق من رابط الدعوة قبل الانضمام.`, 'ok');
+      } else {
+        setNotice('saveMsg', `القروب «${data.groupName}» مسموح بالفعل. لم ينضم البوت بعد؛ أعد التحقق ثم استخدم خطوة الانضمام.`, 'ok');
+      }
+      $('allowlistConfirm').checked = false;
+      await loadState();
+    } catch (error) { setNotice('saveMsg', error.message, 'error'); }
+    finally { saving = false; refreshButtons(); }
+  });
+  $('joinButton').addEventListener('click', async () => {
+    if (!verifiedInvite || joining || !$('joinConfirm').checked) return;
+    const size = verifiedInvite.size === null ? 'غير معروف' : verifiedInvite.size;
+    const approved = window.confirm(`سيتم إضافة رقم البوت إلى قروب WhatsApp «${verifiedInvite.groupName}».\nعدد الأعضاء في المعاينة: ${size}\nلن تُرسل أي رسالة. هل تتابع؟`);
+    if (!approved) return;
+    joining = true; refreshButtons(); setNotice('joinMsg', 'جارٍ إعادة التحقق ثم إدخال البوت إلى القروب المحدد…');
+    try {
+      const data = await api('/api/admin/whatsapp/setup-group/join', { method: 'POST', body: JSON.stringify({ inviteLink: $('inviteLink').value.trim(), groupName, expectedGroupId: verifiedInvite.groupId, expectedSize: verifiedInvite.size, confirmation: 'JOIN_CONFIGURED_WHATSAPP_GROUP' }) });
+      setNotice('joinMsg', `تم التحقق من القروب وربطه. الأعضاء المقروءون: ${data.membersLoaded}. ${data.alreadyMember ? 'كان البوت عضواً مسبقاً.' : 'انضم البوت الآن.'} لم تُرسل أي رسالة.`, 'ok');
+      $('joinConfirm').checked = false;
+      await loadState();
+    } catch (error) { setNotice('joinMsg', error.message, 'error'); }
+    finally { joining = false; refreshButtons(); }
+  });
+  async function bootstrap() {
+    try { await loadState(); }
+    catch (error) { showLogin(error.status === 401 ? '' : error.message); }
+  }
+  bootstrap();
+})();
+</script>
+</body>
+</html>
