@@ -3,9 +3,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const page = fs.readFileSync('./public/admin-v26.html', 'utf8');
-assert.match(page, /<title>♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 · عمليات V26<\/title>/);
-assert.doesNotMatch(page, /<title>♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 · عمليات V27<\/title>/);
-assert.doesNotMatch(page, /♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 · V27/);
+assert.match(page, /<title>دايموند - المصلحة المشتركة \| مركز التشغيل<\/title>/);
+assert.doesNotMatch(page, /<title>دايموند - المصلحة المشتركة \| مركز التشغيل · V27<\/title>/);
+assert.doesNotMatch(page, /دايموند - المصلحة المشتركة · V27/);
 assert.match(page, /id="metricCaptains"/);
 assert.match(page, /id="metricOrders"/);
 assert.match(page, /id="groupMemberCount"/);

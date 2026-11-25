@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const page = fs.readFileSync('./public/admin-merged-readonly.html', 'utf8');
-assert.match(page, /<title>♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 · لوحة الإدارة الموحدة<\/title>/);
+assert.match(page, /<title>دايموند - المصلحة المشتركة · لوحة الإدارة الموحدة<\/title>/);
 assert.match(page, /مصدرها V27/);
 assert.match(page, /لا توجد حركة تلقائية/);
 assert.match(page, /id="metricCaptains"/);

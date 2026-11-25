@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const html = fs.readFileSync('public/admin-v26.html','utf8');
-assert.match(html, /♛『الاتحاد 𝒜𝐿𝐼𝒯𝒯𝐼𝐻𝒜𝒟 · OPERATIONS/);
+assert.match(html, /دايموند - المصلحة المشتركة · العمليات/);
 assert.match(html, /لوحة إدارة البوت/);
 assert.match(html, /id="username"/);
 assert.match(html, /id="password"/);
